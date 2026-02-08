@@ -1,0 +1,83 @@
+# API Contract: delete_task
+
+## Endpoint
+`POST /mcp/tools/delete_task`
+
+## Description
+Deletes a specific task for a user.
+
+## Request
+
+### Headers
+- `Content-Type: application/json`
+- `Authorization: Bearer <token>` (if required by MCP implementation)
+
+### Body
+```json
+{
+  "user_id": "string",
+  "task_id": "integer"
+}
+```
+
+### Parameters
+- `user_id` (string, required): The unique identifier of the user requesting the task deletion
+- `task_id` (integer, required): The unique identifier of the task to be deleted
+
+## Response
+
+### Success Response (200 OK)
+```json
+{
+  "task_id": "integer",
+  "status": "string",
+  "title": "string"
+}
+```
+
+#### Response Fields
+- `task_id` (integer): The unique identifier of the deleted task
+- `status` (string): The status indicating the task was deleted (e.g., "deleted")
+- `title` (string): The title of the deleted task
+
+### Error Response (4xx/5xx)
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string"
+  }
+}
+```
+
+#### Error Response Fields
+- `error.code` (string): A standardized error code
+- `error.message` (string): A human-readable description of the error
+
+## Validation Rules
+- `user_id` must be a valid user identifier
+- `task_id` must be a positive integer
+- The task must exist and belong to the specified user
+
+## Example Request
+```json
+{
+  "user_id": "user_12345",
+  "task_id": 101
+}
+```
+
+## Example Response
+```json
+{
+  "task_id": 101,
+  "status": "deleted",
+  "title": "Buy groceries"
+}
+```
+
+## Business Logic
+1. Validates the input parameters
+2. Verifies that the task exists and belongs to the user
+3. Removes the task from the database
+4. Returns the details of the deleted task

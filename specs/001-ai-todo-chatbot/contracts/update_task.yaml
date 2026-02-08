@@ -1,0 +1,91 @@
+# API Contract: update_task
+
+## Endpoint
+`POST /mcp/tools/update_task`
+
+## Description
+Updates the details of a specific task for a user.
+
+## Request
+
+### Headers
+- `Content-Type: application/json`
+- `Authorization: Bearer <token>` (if required by MCP implementation)
+
+### Body
+```json
+{
+  "user_id": "string",
+  "task_id": "integer",
+  "title": "string (optional)",
+  "description": "string (optional)"
+}
+```
+
+### Parameters
+- `user_id` (string, required): The unique identifier of the user requesting the task update
+- `task_id` (integer, required): The unique identifier of the task to be updated
+- `title` (string, optional): The new title for the task
+- `description` (string, optional): The new description for the task
+
+## Response
+
+### Success Response (200 OK)
+```json
+{
+  "task_id": "integer",
+  "status": "string",
+  "title": "string"
+}
+```
+
+#### Response Fields
+- `task_id` (integer): The unique identifier of the updated task
+- `status` (string): The current status of the task (e.g., "pending", "completed")
+- `title` (string): The updated title of the task
+
+### Error Response (4xx/5xx)
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string"
+  }
+}
+```
+
+#### Error Response Fields
+- `error.code` (string): A standardized error code
+- `error.message` (string): A human-readable description of the error
+
+## Validation Rules
+- `user_id` must be a valid user identifier
+- `task_id` must be a positive integer
+- The task must exist and belong to the specified user
+- If provided, `title` must not exceed 255 characters
+- If provided, `description` must not exceed 1000 characters
+
+## Example Request
+```json
+{
+  "user_id": "user_12345",
+  "task_id": 101,
+  "title": "Buy weekly groceries",
+  "description": "Milk, bread, eggs, fruits, and vegetables"
+}
+```
+
+## Example Response
+```json
+{
+  "task_id": 101,
+  "status": "pending",
+  "title": "Buy weekly groceries"
+}
+```
+
+## Business Logic
+1. Validates the input parameters
+2. Verifies that the task exists and belongs to the user
+3. Updates the specified fields in the database
+4. Returns the updated task details

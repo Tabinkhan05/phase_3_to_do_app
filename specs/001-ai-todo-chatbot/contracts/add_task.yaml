@@ -1,0 +1,86 @@
+# API Contract: add_task
+
+## Endpoint
+`POST /mcp/tools/add_task`
+
+## Description
+Creates a new task for a user based on natural language input.
+
+## Request
+
+### Headers
+- `Content-Type: application/json`
+- `Authorization: Bearer <token>` (if required by MCP implementation)
+
+### Body
+```json
+{
+  "user_id": "string",
+  "title": "string",
+  "description": "string (optional)"
+}
+```
+
+### Parameters
+- `user_id` (string, required): The unique identifier of the user requesting the task addition
+- `title` (string, required): The title of the task to be added
+- `description` (string, optional): A detailed description of the task
+
+## Response
+
+### Success Response (200 OK)
+```json
+{
+  "task_id": "integer",
+  "status": "string",
+  "title": "string"
+}
+```
+
+#### Response Fields
+- `task_id` (integer): The unique identifier of the newly created task
+- `status` (string): The current status of the task (e.g., "pending", "active")
+- `title` (string): The title of the created task
+
+### Error Response (4xx/5xx)
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string"
+  }
+}
+```
+
+#### Error Response Fields
+- `error.code` (string): A standardized error code
+- `error.message` (string): A human-readable description of the error
+
+## Validation Rules
+- `user_id` must be a valid user identifier
+- `title` must not be empty or exceed 255 characters
+- `description` must not exceed 1000 characters if provided
+
+## Example Request
+```json
+{
+  "user_id": "user_12345",
+  "title": "Buy groceries",
+  "description": "Milk, bread, eggs, and fruits"
+}
+```
+
+## Example Response
+```json
+{
+  "task_id": 101,
+  "status": "pending",
+  "title": "Buy groceries"
+}
+```
+
+## Business Logic
+1. Validates the input parameters
+2. Creates a new task record in the database with the provided details
+3. Sets the initial status to "pending"
+4. Returns the created task details

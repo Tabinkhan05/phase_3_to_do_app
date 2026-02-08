@@ -1,0 +1,111 @@
+# API Contract: list_tasks
+
+## Endpoint
+`POST /mcp/tools/list_tasks`
+
+## Description
+Retrieves a list of tasks for a user based on the specified status filter.
+
+## Request
+
+### Headers
+- `Content-Type: application/json`
+- `Authorization: Bearer <token>` (if required by MCP implementation)
+
+### Body
+```json
+{
+  "user_id": "string",
+  "status": "string (all | pending | completed)"
+}
+```
+
+### Parameters
+- `user_id` (string, required): The unique identifier of the user requesting the task list
+- `status` (string, required): Filter for task status (all | pending | completed)
+
+## Response
+
+### Success Response (200 OK)
+```json
+{
+  "tasks": [
+    {
+      "id": "integer",
+      "user_id": "string",
+      "title": "string",
+      "description": "string",
+      "completed": "boolean",
+      "created_at": "datetime",
+      "updated_at": "datetime"
+    }
+  ]
+}
+```
+
+#### Response Fields
+- `tasks` (array): An array of task objects
+  - `id` (integer): The unique identifier of the task
+  - `user_id` (string): The user identifier associated with the task
+  - `title` (string): The title of the task
+  - `description` (string): The description of the task
+  - `completed` (boolean): Whether the task is completed
+  - `created_at` (datetime): When the task was created
+  - `updated_at` (datetime): When the task was last updated
+
+### Error Response (4xx/5xx)
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string"
+  }
+}
+```
+
+#### Error Response Fields
+- `error.code` (string): A standardized error code
+- `error.message` (string): A human-readable description of the error
+
+## Validation Rules
+- `user_id` must be a valid user identifier
+- `status` must be one of "all", "pending", or "completed"
+
+## Example Request
+```json
+{
+  "user_id": "user_12345",
+  "status": "pending"
+}
+```
+
+## Example Response
+```json
+{
+  "tasks": [
+    {
+      "id": 101,
+      "user_id": "user_12345",
+      "title": "Buy groceries",
+      "description": "Milk, bread, eggs, and fruits",
+      "completed": false,
+      "created_at": "2023-10-15T10:30:00Z",
+      "updated_at": "2023-10-15T10:30:00Z"
+    },
+    {
+      "id": 102,
+      "user_id": "user_12345",
+      "title": "Schedule dentist appointment",
+      "description": "",
+      "completed": false,
+      "created_at": "2023-10-15T11:00:00Z",
+      "updated_at": "2023-10-15T11:00:00Z"
+    }
+  ]
+}
+```
+
+## Business Logic
+1. Validates the input parameters
+2. Queries the database for tasks matching the user_id and status filter
+3. Returns the list of matching tasks with all required fields

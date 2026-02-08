@@ -1,55 +1,58 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!-- 
+Sync Impact Report:
+- Version change: N/A → 1.0.0 (initial constitution)
+- Modified principles: N/A (new constitution)
+- Added sections: All sections (new constitution)
+- Removed sections: N/A
+- Templates requiring updates: 
+  - ✅ plan-template.md: Constitution Check section remains generic
+  - ✅ spec-template.md: No specific constitution references to update
+  - ✅ tasks-template.md: No specific constitution references to update
+- Follow-up TODOs: None
+-->
+
+# Todo AI Chatbot Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### Stateless Design
+All state must be stored in database, not in server memory
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### MCP-First
+All task operations must go through MCP tools
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### Natural Language
+Users should interact in conversational English
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### Database Persistence
+Neon PostgreSQL for all data storage
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### Qwen Integration
+Use Qwen models through their compatible SDK
 
-### [PRINCIPLE_6_NAME]
+### Friendly Confirmation
+Provide friendly confirmation messages for all user actions
 
+## Technology Stack
 
-[PRINCIPLE__DESCRIPTION]
+Frontend: React with OpenAI ChatKit-style interface (adapted for Qwen)
+Backend: Python FastAPI with async/await support
+AI Framework: Qwen Python SDK (similar interface to OpenAI SDK)
+MCP Server: Official MCP SDK with custom tools
+Database: Neon PostgreSQL (serverless) with SQLModel ORM
+Authentication: Better Auth for user management
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Development Workflow
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+Stateless chat endpoint at POST /api/{user_id}/chat
+Conversation history stored in database
+MCP tools store/retrieve from database
+Qwen agent uses MCP tools for task operations
+Database Models: Task, Conversation, and Message tables using SQLModel
+MCP Tools: add_task, list_tasks, complete_task, delete_task, update_task
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+All PRs/reviews must verify compliance with stateless design and MCP-first principles; All database operations must go through SQLModel ORM; New features must include appropriate MCP tools; Architecture changes require team approval
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-02-08 | **Last Amended**: 2026-02-08
